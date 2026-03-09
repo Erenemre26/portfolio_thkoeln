@@ -1,0 +1,487 @@
+/* ====== Body & Grundlayout ====== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0a0f1f, #05070f);
+    color: white;
+    scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;           /* bleibt oben beim Scrollen */
+    top: 0;
+    width: 100%;
+    padding: 10px 0;
+    z-index: 1000;
+    backdrop-filter: blur(20px);      /* Hintergrundunschärfe */
+    background: rgba(15, 23, 42, 0.5); /* halbtransparent dunkel */
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+}
+
+/* Navbar Links */
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center; /* mittig */
+    margin: 0;
+    padding: 0;
+    gap: 40px;
+}
+
+.navbar li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Hover Effekt */
+.navbar li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #4facfe;
+}
+
+/* ====== Hero Section ====== */
+/* Hero Section */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    background: #0a0f1f; /* Dunkelblau Hintergrund */
+    overflow: hidden;
+}
+
+/* Hero Name Farbverlauf */
+.hero h1 .name {
+    background: linear-gradient(90deg, #39549c, #4facfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Hero Text */
+.hero p {
+    color: #9ca3af;
+    margin: 15px 0 30px 0;
+}
+
+/* Hero Button */
+.btn-view {
+    padding: 12px 28px;
+    background: linear-gradient(90deg, #4facfe, #a855f7);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-view:hover {
+    transform: scale(1.05);
+}
+
+/* Große Bubbles (pseudo) */
+.hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,172,254,0.2) 0%, rgba(79,172,254,0) 70%);
+    pointer-events: none;
+}
+
+/* Links oben */
+.hero::before {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    left: -150px;
+}
+
+/* Rechts unten */
+.hero::after {
+    width: 500px;
+    height: 500px;
+    bottom: -150px;
+    right: -200px;
+}
+
+/* Kleine / mittlere / große Bubbles */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,172,254,0.15) 0%, rgba(79,172,254,0) 70%);
+    pointer-events: none;
+}
+
+.bubble.small {
+    width: 80px;
+    height: 80px;
+    bottom: 150px;
+    right: 200px;
+}
+
+.bubble.small {
+    width: 80px;
+    height: 80px;
+    bottom: 500px;
+    left: 200px;
+}
+.bubble.medium {
+    width: 120px;
+    height: 120px;
+    bottom: -40px;
+    left: 200px;
+}
+.bubble.large {
+    width: 180px;
+    height: 180px;
+    bottom: 200px;
+    right: 180px;
+}
+
+/* Position der einzelnen Kreise */
+.bubble.small:nth-child(1) { top: 120px; left: 60px; }
+.bubble.small:nth-child(2) { top: 250px; right: 100px; }
+.bubble.small:nth-child(3) { bottom: 180px; left: 150px; }
+
+.bubble.medium:nth-child(4) { top: 350px; left: 200px; }
+.bubble.medium:nth-child(5) { bottom: 100px; right: 150px; }
+
+.bubble.large:nth-child(6) { top: 100px; right: 300px; }
+.bubble.large:nth-child(7) { bottom: 150px; left: -50px; }
+
+.hero h1 {
+    font-size: 3rem;
+    background: linear-gradient(90deg, #4facfe, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: #cbd5e1;
+    font-size: 1.2rem;
+    margin: 20px 0;
+}
+
+.btn-view {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(145deg, #0f172a, #020617);
+    color: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-view::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, #4facfe, #a855f7, transparent);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.btn-view:hover::before {
+    opacity: 0.25;
+}
+
+.btn-view:hover {
+    transform: translateY(-5px) scale(1.03);
+}
+
+/* Alle Sektionen */
+.section {
+    padding: 80px 20px;
+    text-align: center;  /* Texte mittig */
+}
+
+.section h2 {
+    font-size: 2rem;
+    color: #4facfe; 
+    margin-bottom: 20px;
+}
+
+.section p {
+    font-size: 1rem;
+    max-width: 800px;
+    margin: 0 auto;  /* zentriert */
+    line-height: 1.6;
+}
+
+/* Skills Logos Section */
+.skills-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+    transition: transform 0.3s;
+}
+
+.skill img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    filter: grayscale(50%);
+    transition: filter 0.3s, transform 0.3s;
+    background: rgba(255, 255, 255, 0.05); /* leichter Hintergrund für Transparenz */
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.skill p {
+    color: white;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Hover-Effekt */
+.skill:hover img {
+    filter: none; /* Farbe wiederherstellen */
+    transform: scale(1.2); /* Leicht vergrößern */
+}
+
+
+/* Container */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+/* Karten / Buttons */
+.card {
+    width: 340px;
+    height: 180px;
+    border-radius: 18px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s;
+
+    /* Hintergrund: obere Hälfte Farbverlauf, untere Hälfte schwarz */
+    background: linear-gradient(
+        to bottom,
+        #4facfe 0%,     /* hellblau oben */
+        #3b82f6 50%,    /* dunkelblau oben */
+        #0f172a 50%,    /* schwarze Hälfte beginnt */
+        #0f172a 100%
+    );
+}
+
+/* Überschrift auf der Farbfläche, knapp über schwarz */
+.card h3 {
+    position: absolute;
+    left: 20px;       /* Abstand von links */
+    bottom: 25px;     /* Abstand über schwarzer Hälfte */
+    margin: 0;
+    font-size: 1.2rem;
+    color: white;
+}
+
+/* Hover Effekt */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, white, transparent);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.card:hover::before {
+    opacity: 0.15;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* Farbvarianten */
+.card:nth-child(2) {
+    background: linear-gradient(
+        to bottom,
+        #a855f7 0%,  /* lila */
+        #ec4899 50%, /* pink */
+        #0f172a 50%,
+        #0f172a 100%
+    );
+}
+
+.card:nth-child(3) {
+    background: linear-gradient(
+        to bottom,
+        #f97316 0%,  /* orange */
+        #fcd34d 50%, /* gelb */
+        #0f172a 50%,
+        #0f172a 100%
+    );
+}
+
+
+/* ====== Contact Links ====== */
+#contact a {
+    color: #4facfe;
+    text-decoration: none;
+}
+
+#contact a:hover {
+    color: #a855f7;
+}
+
+/* =========================
+   PURPLE BUBBLES
+========================= */
+
+.with-purple-bubbles {
+    position: relative;
+    overflow: hidden;
+    background: #0a0f1f;
+}
+
+.with-purple-bubbles::before,
+.with-purple-bubbles::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, rgba(168,85,247,0) 70%);
+}
+
+
+/* =========================
+   PROJECT GRID – 2 SPALTEN
+========================= */
+
+.project-wrapper {
+    max-width: 1200px;
+    margin: 140px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 70px;
+}
+
+/* Ein Projekt */
+.project-item img {
+    width: 100%;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+.project-item p {
+    color: #9ca3af;
+    font-size: 0.95rem;
+    max-width: 500px;
+    margin: auto;
+}
+
+/* Wenn Bildschirm kleiner → untereinander */
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 90px;
+    }
+}
+
+
+.back-home {
+    position: absolute;
+    top: 40px;
+    left: 60px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Farben je Seite */
+
+.game-theme .back-home {
+    color: #4facfe;
+}
+
+.animation-theme .back-home {
+    color: #ec4899;
+}
+
+.drawings-theme .back-home {
+    color: #f97316;
+}
+
+.back-home:hover {
+    opacity: 0.7;
+}
+
+
+/* =========================
+   BACK BUTTON RECTANGLE
+========================= */
+
+.back-home {
+    position: absolute;
+    top: 35px;
+    left: 60px;
+
+    padding: 8px 18px;
+    border-radius: 8px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    color: #ffffff !important;          /* ← TEXT IMMER WEISS */
+    display: inline-block;       /* wichtig für Button-Verhalten */
+
+    transition: 0.25s ease;
+}
+
+/* Auch im Hover-Zustand weiß lassen */
+.back-home:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+
+/* GAME – hellblau */
+.game-theme .back-home {
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+}
+
+/* ANIMATION – pink/lila */
+.animation-theme .back-home {
+    background: linear-gradient(90deg, #ec4899, #a855f7);
+}
+
+/* DRAWINGS – orange */
+.drawings-theme .back-home {
+    background: linear-gradient(90deg, #f97316, #fb923c);
+}
